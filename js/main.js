@@ -855,3 +855,90 @@ initCart();
 renderCart();
 initCheckout();
 initFeaturedSocials();
+/* Tarjetas "Explora" editables desde Supabase.
+   El texto se inserta con textContent: nunca se interpreta como HTML. */
+function renderPathCards(grid, rows) {
+  const cards = rows.map(row => {
+    const hasBody = Boolean(row.body && row.body.trim());
+    const card = document.createElement(hasBody ? 'details' : 'article');
+    card.className = 'path';
+
+    const label = document.createElement('span');
+    label.className = 'path-number';
+    label.textContent = row.label || '';
+
+    const title = document.createElement('h3');
+    title.textContent = row.title || '';
+
+    const summaryText = document.createElement('p');
+    summaryText.textContent = row.summary || '';
+
+    if (!hasBody) {
+      card.append(label, title, summaryText);
+      return card;
+    }
+
+    const summary = document.createElement('summary');
+    const toggle = document.createElement('span');
+    toggle.className = 'path-toggle';
+    toggle.setAttribute('aria-hidden', 'true');
+    summary.append(label, title, summaryText, toggle);
+
+    const body = document.createElement('div');
+    body.className = 'path-body';
+    body.textContent = row.body;
+
+    card.append(summary, body);
+    return card;
+  });
+
+  grid.replaceChildren(...cards);
+}
+
+async function loadPathCards() {
+  const grid = document.getElementById('paths-grid');
+  const section = document.getElementById('explora');
+  const config = window.EVA_PUBLIC_CONFIG;
+  if (!grid || !config?.url || !config?.publishableKey) return;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const url = new URL(
+      `${config.url.replace(/\/$/, '')}/rest/v1/site_blocks`
+    );
+    url.searchParams.set('select', 'id,label,title,summary,body');
+    url.searchParams.set('block_type', 'eq.path');
+    url.searchParams.set('order', 'sort_order.asc,created_at.asc,id.asc');
+    url.searchParams.set('limit', '12');
+
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        apikey: config.publishableKey,
+        Accept: 'application/json'
+      },
+      credentials: 'omit',
+      cache: 'no-store',
+      signal: controller.signal
+    });
+
+    if (!response.ok) {
+      throw new Error(`Supabase respondió ${response.status}.`);
+    }
+
+    const rows = await response.json();
+    if (!Array.isArray(rows)) throw new Error('Respuesta no válida.');
+
+    renderPathCards(grid, rows);
+    if (section) section.hidden = rows.length === 0;
+  } catch (error) {
+    // Se conservan las tarjetas del HTML como respaldo.
+    console.warn('[Legado de Eva] No se pudieron cargar las tarjetas:', error);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+loadPathCards();

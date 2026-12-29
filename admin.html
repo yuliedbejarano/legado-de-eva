@@ -12,6 +12,7 @@
     <script defer src="js/supabase-client.js"></script>
     <script defer src="js/admin.js"></script>
     <script defer src="js/admin-orders.js"></script>
+    <script defer src="js/admin-blocks.js"></script>
 </head>
 
 <body>
@@ -53,6 +54,19 @@
             </div>
             <p id="product-count" class="small" role="status"></p>
             <div id="product-list" class="product-list"></div>
+            <section class="card blocks-section" id="blocks-section" aria-labelledby="blocks-title" hidden>
+                <div class="heading">
+                    <div>
+                        <p class="kicker">Contenido de la página</p>
+                        <h2 id="blocks-title">Tarjetas “El primer paso eres tú”</h2>
+                        <p>Edita los textos, añade el texto que se despliega y decide cuáles se muestran.</p>
+                    </div>
+                    <button type="button" class="button" id="new-block">+ Nueva tarjeta</button>
+                </div>
+                <p id="blocks-message" class="message" role="status"></p>
+                <div id="blocks-list" class="blocks-list"></div>
+            </section>
+
             <section class="card orders-section" aria-labelledby="orders-title">
                 <div class="heading">
                     <div>
@@ -73,6 +87,55 @@
                 catálogo. Las fotografías del contenedor son públicas aunque ocultes el producto.</p>
         </section>
     </main>
+    <dialog id="block-editor" aria-labelledby="block-editor-title">
+        <div class="dialog-head">
+            <h2 id="block-editor-title">Nueva tarjeta</h2>
+            <button type="button" class="close" id="close-block-editor" aria-label="Cerrar editor">×</button>
+        </div>
+        <form id="block-form">
+            <fieldset id="block-fields">
+                <input id="block-id" type="hidden">
+                <div class="fields">
+                    <label>Etiqueta pequeña
+                        <input id="block-label" maxlength="60" autocomplete="off">
+                        <small>Ejemplo: 01 / CONÓCETE</small>
+                    </label>
+                    <label>Orden
+                        <input id="block-order" type="number" step="1" value="0">
+                        <small>Los números menores aparecen primero.</small>
+                    </label>
+                    <label class="wide">Título
+                        <input id="block-title" required maxlength="160" autocomplete="off">
+                    </label>
+                    <label class="wide">Resumen visible
+                        <textarea id="block-summary" rows="3" maxlength="500"></textarea>
+                    </label>
+                    <label class="wide">Texto que se despliega
+                        <textarea id="block-body" rows="9" maxlength="5000"></textarea>
+                        <small>Opcional. Si lo dejas vacío, la tarjeta no se despliega. Usa Enter para separar
+                            párrafos.</small>
+                    </label>
+                    <label>Mostrar desde
+                        <input id="block-starts" type="datetime-local">
+                        <small>Opcional.</small>
+                    </label>
+                    <label>Mostrar hasta
+                        <input id="block-ends" type="datetime-local">
+                        <small>Opcional. Después de esta fecha la tarjeta se oculta sola.</small>
+                    </label>
+                    <label class="check wide">
+                        <input id="block-published" type="checkbox">
+                        Mostrar esta tarjeta en la página
+                    </label>
+                </div>
+            </fieldset>
+            <p id="block-editor-message" class="message" role="status"></p>
+            <div class="form-actions">
+                <button type="button" class="button outline" id="cancel-block">Cancelar</button>
+                <button type="submit" class="button" id="save-block">Guardar tarjeta</button>
+            </div>
+        </form>
+    </dialog>
     <dialog id="editor" aria-labelledby="editor-title">
         <div class="dialog-head">
             <h2 id="editor-title">Nuevo producto</h2><button type="button" class="close" id="close-editor"

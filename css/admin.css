@@ -983,3 +983,52 @@ fieldset {
     opacity: 0.6;
     cursor: wait;
 }
+
+/* Tarjetas editables */
+.blocks-section {
+    margin-top: 40px;
+}
+
+.blocks-list {
+    display: grid;
+    gap: 12px;
+}
+
+.block-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    background: #fff;
+}
+
+.block-row h3 {
+    margin: 0 0 7px;
+    font: 650 15px/1.4 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.block-row p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    .block-row {
+        grid-template-columns: 1fr;
+    }
+
+    .block-row .row-actions {
+        max-width: none;
+        justify-content: stretch;
+    }
+
+    .block-row .row-actions .button {
+        flex: 1;
+    }
+}
