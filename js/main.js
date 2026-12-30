@@ -685,7 +685,8 @@ function renderCatalogState() {
 function mapDatabaseProduct(row) {
   const config = window.EVA_PUBLIC_CONFIG;
   const numericPrice = row.price == null ? null : Number(row.price);
-  const image = row.image_path ? `${config.url.replace(/\/$/, '')}/storage/v1/object/public/${encodeURIComponent(config.bucket)}/${String(row.image_path).split('/').map(encodeURIComponent).join('/')}` : '';
+  // Una foto alojada en la propia página (https://…) se usa tal cual.
+  const image = /^https:\/\//.test(String(row.image_path || '')) ? String(row.image_path) : row.image_path ? `${config.url.replace(/\/$/, '')}/storage/v1/object/public/${encodeURIComponent(config.bucket)}/${String(row.image_path).split('/').map(encodeURIComponent).join('/')}` : '';
   return {
     id: String(row.id), name: row.name || 'Referencia', category: row.category || '',
     description: row.description || '', details: row.details || '',
