@@ -675,6 +675,9 @@ function renderCatalogState() {
   else if (empty) note.textContent = 'Estamos preparando nuestra selección. Pronto encontrarás productos aquí.';
   retry.hidden = catalogState !== 'error';
   retry.disabled = catalogLoading;
+  // La lista fija (para buscadores) se ve mientras carga o si falla; se oculta con el catálogo en vivo.
+  const staticList = $('#catalog-static');
+  if (staticList) staticList.hidden = catalogState === 'ready' && PRODUCTS.length > 0;
   $('#product-track').setAttribute('aria-busy', String(catalogState === 'loading'));
   $('#catalog-note').hidden = catalogState !== 'ready' || !PRODUCTS.length;
   $('.carousel-controls').hidden = catalogState !== 'ready' || !PRODUCTS.length;
