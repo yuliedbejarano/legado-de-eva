@@ -860,6 +860,14 @@ initCheckout();
 initFeaturedSocials();
 /* Tarjetas "Explora" editables desde Supabase.
    El texto se inserta con textContent: nunca se interpreta como HTML. */
+// Imagen de cada tarjeta, por su id en site_blocks.
+const PATH_CARD_IMAGES = {
+  '7094db1a-ace6-4ecd-87cd-29afd2df861d': {
+    src: 'assets/img/tarjeta-conocete.webp',
+    alt: 'Ilustración de Legado de Eva en negro y rojo con una flor: Tu cuerpo, sin misterios. Bienestar íntimo sin tabú.'
+  }
+};
+
 function renderPathCards(grid, rows) {
   const cards = rows.map(row => {
     const hasBody = Boolean(row.body && row.body.trim());
@@ -891,7 +899,20 @@ function renderPathCards(grid, rows) {
     body.className = 'path-body';
     body.textContent = row.body;
 
-    card.append(summary, body);
+    const image = PATH_CARD_IMAGES[row.id];
+    if (image) {
+      const img = document.createElement('img');
+      img.className = 'path-image';
+      img.src = image.src;
+      img.alt = image.alt;
+      img.width = 1200;
+      img.height = 750;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      card.append(summary, img, body);
+    } else {
+      card.append(summary, body);
+    }
     return card;
   });
 

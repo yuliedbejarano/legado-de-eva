@@ -2144,3 +2144,13 @@ main {
 .catalog-static .fine-print a {
   color: var(--red)
 }
+
+/* Imagen dentro de una tarjeta abierta */
+.path-image {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin-top: 18px;
+  border-radius: 12px;
+}
