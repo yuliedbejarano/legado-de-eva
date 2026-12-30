@@ -33,9 +33,9 @@ const SITE = {
 
   // Completar cuando existan los documentos revisados.
   legal: {
-    privacy: '',
-    terms: '',
-    shipping: ''
+    privacy: 'https://yuliedbejarano.github.io/legado-de-eva/politicas/privacidad.html',
+    terms: 'https://yuliedbejarano.github.io/legado-de-eva/politicas/terminos.html',
+    shipping: 'https://yuliedbejarano.github.io/legado-de-eva/politicas/envios.html'
   },
 
   catalogReady: true
@@ -314,8 +314,8 @@ function buildWhatsAppMessage(orderNumber, order, items = cart) {
     productsText,
     '',
     `Subtotal de productos: ${money(order.products_subtotal)}`,
-    'Costo de envío: por confirmar',
-    'Total final: pendiente de confirmar el envío',
+    'Costo de envío: gratis',
+    `Total final: ${money(order.products_subtotal)}`,
     '',
     'DATOS DE ENTREGA',
     `Nombre: ${order.customer_name}`,
@@ -328,7 +328,7 @@ function buildWhatsAppMessage(orderNumber, order, items = cart) {
     order.recipient_name ? `Persona que recibe: ${order.recipient_name}` : '',
     order.delivery_notes ? `Referencias: ${order.delivery_notes}` : '',
     '',
-    'Por favor, confírmenme el costo del envío y el total para confirmar mi pedido.'
+    'Por favor, confírmenme disponibilidad para confirmar mi pedido.'
   ].filter(Boolean).join('\n');
 }
 /* Identificar reintentos sin guardar la dirección ni el teléfono
