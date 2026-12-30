@@ -865,6 +865,10 @@ const PATH_CARD_IMAGES = {
   '7094db1a-ace6-4ecd-87cd-29afd2df861d': {
     src: 'assets/img/tarjeta-conocete.webp',
     alt: 'Ilustración de Legado de Eva en negro y rojo con una flor: Tu cuerpo, sin misterios. Bienestar íntimo sin tabú.'
+  },
+  '665c1c13-d433-4497-9e32-b019cbb4053c': {
+    src: 'assets/img/tarjeta-escuchate.webp',
+    alt: 'Ilustración de Legado de Eva en negro y rojo con un corazón y ondas: Lo que sientes importa. Bienestar íntimo sin tabú.'
   }
 };
 
