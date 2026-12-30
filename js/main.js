@@ -873,6 +873,10 @@ const PATH_CARD_IMAGES = {
   '6721c0e4-0534-40d6-bc04-45ea6b781bdc': {
     src: 'assets/img/tarjeta-disfrutate.webp',
     alt: 'Ilustración de Legado de Eva en negro y rojo con líneas en movimiento: El placer, a tu manera. Bienestar íntimo sin tabú.'
+  },
+  'a642c6f1-6111-44fc-ab29-0fb3f1ae5ac1': {
+    src: 'assets/img/tarjeta-hablate.webp',
+    alt: 'Ilustración de Legado de Eva en negro y rojo con dos globos de conversación: Tu voz tiene su espacio. Bienestar íntimo sin tabú.'
   }
 };
 
