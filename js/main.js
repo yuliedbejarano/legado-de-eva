@@ -860,6 +860,26 @@ initCheckout();
 initFeaturedSocials();
 /* Tarjetas "Explora" editables desde Supabase.
    El texto se inserta con textContent: nunca se interpreta como HTML. */
+// Imagen de cada tarjeta, por su id en site_blocks.
+const PATH_CARD_IMAGES = {
+  '7094db1a-ace6-4ecd-87cd-29afd2df861d': {
+    src: 'assets/img/tarjeta-conocete.webp',
+    alt: 'Ilustración de Legado de Eva en negro y rojo con una flor: Tu cuerpo, sin misterios. Bienestar íntimo sin tabú.'
+  },
+  '665c1c13-d433-4497-9e32-b019cbb4053c': {
+    src: 'assets/img/tarjeta-escuchate.webp',
+    alt: 'Ilustración de Legado de Eva en negro y rojo con un corazón y ondas: Lo que sientes importa. Bienestar íntimo sin tabú.'
+  },
+  '6721c0e4-0534-40d6-bc04-45ea6b781bdc': {
+    src: 'assets/img/tarjeta-disfrutate.webp',
+    alt: 'Ilustración de Legado de Eva en negro y rojo con líneas en movimiento: El placer, a tu manera. Bienestar íntimo sin tabú.'
+  },
+  'a642c6f1-6111-44fc-ab29-0fb3f1ae5ac1': {
+    src: 'assets/img/tarjeta-hablate.webp',
+    alt: 'Ilustración de Legado de Eva en negro y rojo con dos globos de conversación: Tu voz tiene su espacio. Bienestar íntimo sin tabú.'
+  }
+};
+
 function renderPathCards(grid, rows) {
   const cards = rows.map(row => {
     const hasBody = Boolean(row.body && row.body.trim());
@@ -891,7 +911,20 @@ function renderPathCards(grid, rows) {
     body.className = 'path-body';
     body.textContent = row.body;
 
-    card.append(summary, body);
+    const image = PATH_CARD_IMAGES[row.id];
+    if (image) {
+      const img = document.createElement('img');
+      img.className = 'path-image';
+      img.src = image.src;
+      img.alt = image.alt;
+      img.width = 1200;
+      img.height = 750;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      card.append(summary, img, body);
+    } else {
+      card.append(summary, body);
+    }
     return card;
   });
 
